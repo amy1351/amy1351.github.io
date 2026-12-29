@@ -6,6 +6,18 @@
   <meta name="description" content="Amy Li — software engineer in San Francisco, building AI infrastructure and evals.">
   <meta name="theme-color" content="#e7eee4">
   <title>Amy Li</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Amy Li | Personal Website">
+  <meta property="og:description" content="Software engineer in San Francisco, building AI infrastructure and evals at Glean. Experiences, favorites, and writing.">
+  <meta property="og:url" content="https://amy1351.github.io/">
+  <meta property="og:image" content="https://amy1351.github.io/assets/profile.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Portrait of Amy Li">
+  <meta name="twitter:card" content="summary">
   <style>
     #amy-homepage {
       --sage: #e7eee4;
@@ -232,6 +244,8 @@
       height: auto;
       mix-blend-mode: multiply;
     }
+    /* Match the near-white backgrounds of the two WebP drawings to the page. */
+    #amy-homepage .favorite-art.normalize-paper { filter: brightness(1.004); }
     #amy-homepage h3.subhead {
       font: 400 22px/1.2 var(--serif);
       margin: 0 0 8px;
@@ -379,7 +393,7 @@
                 <p class="event-date">Jan 2021 – Mar 2021</p>
                 <h3 class="event-title">Facebook</h3>
                 <p class="event-role">Software Engineer Intern</p>
-                <p class="event-desc">During my junior year of college, I took a semester off from (virtual) school to intern. I built ML models and feature pipelines on the Privacy Coverage team to match privacy-sensitive code changes with required text documents, improving recommendation accuracy from around 80 to 90%.</p>
+                <p class="event-desc">During my junior year of college, I took a semester off from (virtual) school to intern. I built ML models and feature pipelines on the Privacy Coverage team to match privacy-sensitive code changes with required text documents, improving recommendation accuracy from around 80% to 90%.</p>
               </div>
             </div>
           </li>
@@ -459,14 +473,14 @@
         <div>
           <h3 class="subhead">Songs</h3>
           <ul class="favorite-list">
-            <li><a href="https://open.spotify.com/search/Take%20Me%20Home%20Country%20Roads%20John%20Denver" target="_blank" rel="noopener noreferrer">Take Me Home, Country Roads</a> — John Denver</li>
-            <li><a href="https://open.spotify.com/search/Here%20Comes%20the%20Sun%20The%20Beatles" target="_blank" rel="noopener noreferrer">Here Comes the Sun</a> — The Beatles</li>
-            <li><a href="https://open.spotify.com/search/Rather%20Be%20Clean%20Bandit%20Jess%20Glynne" target="_blank" rel="noopener noreferrer">Rather Be</a> — Clean Bandit ft. Jess Glynne</li>
+            <li><a href="https://open.spotify.com/track/1YYhDizHx7PnDhAhko6cDS" target="_blank" rel="noopener noreferrer">Take Me Home, Country Roads</a> — John Denver</li>
+            <li><a href="https://open.spotify.com/track/6dGnYIeXmHdcikdzNNDMm2" target="_blank" rel="noopener noreferrer">Here Comes the Sun</a> — The Beatles</li>
+            <li><a href="https://open.spotify.com/track/3s4U7OHV7gnj42VV72eSZ6" target="_blank" rel="noopener noreferrer">Rather Be</a> — Clean Bandit ft. Jess Glynne</li>
           </ul>
         </div>
       </section>
       <section class="favorite-section">
-        <img class="favorite-art" src="assets/cycling.webp" alt="" width="454" height="303" loading="lazy">
+        <img class="favorite-art normalize-paper" src="assets/cycling.webp" alt="" width="454" height="303" loading="lazy">
         <div>
           <h3 class="subhead">Cycling Routes</h3>
           <ul class="favorite-list">
@@ -477,7 +491,7 @@
         </div>
       </section>
       <section class="favorite-section">
-        <img class="favorite-art" src="assets/hiking.webp" alt="" width="454" height="303" loading="lazy">
+        <img class="favorite-art normalize-paper" src="assets/hiking.webp" alt="" width="454" height="303" loading="lazy">
         <div>
           <h3 class="subhead">Hiking Trails</h3>
           <ul class="favorite-list">
