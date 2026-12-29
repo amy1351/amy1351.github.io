@@ -1,183 +1,623 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-	<title>Amy Li</title>
-	<link rel="icon" href="assets/logo.png">
-	<link href="style.css" rel="stylesheet" type="text/css">
-	<link href="https://fonts.googleapis.com/css?family=Alegreya:700|Charm|Crete+Round|Dancing+Script:700|Libre+Baskerville:700|Merienda:700" rel="stylesheet">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<style>
-	* {
-  	box-sizing: border-box;
-	}
-	</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Amy Li — software engineer in San Francisco, building AI infrastructure and evals.">
+  <meta name="theme-color" content="#e7eee4">
+  <title>Amy Li</title>
+  <style>
+    #amy-homepage {
+      --sage: #e7eee4;
+      --ink: #26392c;
+      --body: #37483b;
+      --quiet: #596b5d;
+      --line: #b6c4b4;
+      --accent: #4d6952;
+      --photo: #f4f5ed;
+      --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      background: var(--sage);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      min-height: 100vh;
+      margin: 0;
+      width: 100%;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    #amy-homepage * { box-sizing: border-box; }
+    #amy-homepage [hidden] { display: none !important; }
+    #amy-homepage button, #amy-homepage a { font: inherit; }
+    #amy-homepage a { color: var(--accent); text-underline-offset: 3px; }
+    #amy-homepage a:hover { color: var(--ink); }
+    #amy-homepage .site-header {
+      text-align: center;
+      padding: 34px 22px 0;
+      max-width: 800px;
+      margin: auto;
+    }
+    #amy-homepage .site-name {
+      font: 400 46px/1.1 var(--serif);
+      letter-spacing: -1.6px;
+      margin: 0 0 14px;
+    }
+    #amy-homepage .site-nav {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    #amy-homepage .nav-item {
+      appearance: none;
+      background: none;
+      text-decoration: none;
+      cursor: pointer;
+      color: var(--quiet);
+      border: 0;
+      border-bottom: 1px solid transparent;
+      border-radius: 0;
+      font-size: 16px;
+      padding: 6px 1px 5px;
+      min-height: 38px;
+      transition: color 150ms ease;
+    }
+    #amy-homepage .nav-item:hover { color: var(--ink); }
+    #amy-homepage a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    #amy-homepage .nav-item[aria-current="page"] {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+    #amy-homepage .site-main {
+      display: block;
+      max-width: 820px;
+      margin: auto;
+      padding: 39px 36px 48px;
+    }
+    #amy-homepage .intro {
+      display: grid;
+      grid-template-columns: 180px minmax(0,1fr);
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 47px;
+    }
+    #amy-homepage .profile {
+      margin: 0;
+      align-self: start;
+    }
+    #amy-homepage .image-slot {
+      min-width: 0;
+      aspect-ratio: 1.3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px;
+      background: var(--photo);
+      border: 1px solid #bec9b9;
+      border-radius: 4px;
+      color: #70806e;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.4;
+      text-align: center;
+    }
+    #amy-homepage .profile .image-slot {
+      aspect-ratio: 1;
+      border-radius: 3px;
+      width: 100%;
+    }
+    #amy-homepage .bio p { color: var(--body); margin: 0 0 12px; }
+    #amy-homepage .bio .socials, #amy-homepage .socials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 17px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--accent);
+      margin-top: 12px;
+    }
+    #amy-homepage .socials a, #amy-homepage .socials span { text-decoration: underline; text-underline-offset: 3px; }
+    #amy-homepage .socials a.social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-width: 44px;
+      min-height: 44px;
+      text-decoration: none;
+    }
+    #amy-homepage .socials .linkedin-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 3px;
+      background: var(--accent);
+      color: #fff;
+      font: 700 18px/1 Arial, sans-serif;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    #amy-homepage .socials a:hover .linkedin-mark { background: var(--ink); }
+    #amy-homepage h2 {
+      font: 400 26px/1.2 var(--serif);
+      letter-spacing: -0.5px;
+      margin: 0 0 24px;
+      color: var(--ink);
+    }
+    #amy-homepage .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 2px;
+    }
+    #amy-homepage .event {
+      position: relative;
+      padding-left: 27px;
+      padding-bottom: 29px;
+      min-width: 0;
+    }
+    #amy-homepage .event:last-child { padding-bottom: 0; }
+    #amy-homepage .event:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 12px;
+      width: 1px;
+      height: 100%;
+      background: #b3c2b2;
+    }
+    #amy-homepage .event::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      position: absolute;
+      top: 8px;
+      left: 0;
+      border-radius: 50%;
+      background: #8da18a;
+      box-shadow: 0 0 0 3px var(--sage);
+    }
+    #amy-homepage .event.current::after { background: #4e6f54; }
+    #amy-homepage .event-row { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; }
+    #amy-homepage .event-row.with-photo { grid-template-columns: minmax(0,1fr) 170px; align-items: start; }
+    #amy-homepage .event-date {
+      color: var(--quiet);
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0 0 3px;
+    }
+    #amy-homepage .event-title {
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+    #amy-homepage .event-desc { color: var(--body); font-size: 15px; line-height: 1.6; margin: 0; }
+    #amy-homepage .event-role { color: var(--quiet); font-size: 15px; line-height: 1.45; font-weight: 500; margin: 0 0 6px; }
+    #amy-homepage .event-photo { margin: 4px 0 0; }
+    #amy-homepage .event-photo .image-slot { aspect-ratio: 1; background: #eff2e9; border: 1px solid #c4cebe; }
+    #amy-homepage .site-footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--line);
+      padding-top: 17px;
+      font-size: 12px;
+      color: var(--quiet);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    #amy-homepage #favorites { max-width: 660px; margin-inline: auto; }
+    #amy-homepage .favorite-section {
+      display: grid;
+      grid-template-columns: 150px minmax(0,1fr);
+      gap: 24px;
+      align-items: center;
+      padding: 20px 0 22px;
+    }
+    #amy-homepage .favorite-section + .favorite-section { border-top: 1px solid var(--line); }
+    #amy-homepage .favorite-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+    #amy-homepage h3.subhead {
+      font: 400 22px/1.2 var(--serif);
+      margin: 0 0 8px;
+      letter-spacing: -0.3px;
+    }
+    #amy-homepage .favorite-list {
+      color: var(--body);
+      margin: 0;
+      padding: 0 0 0 18px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    #amy-homepage .favorite-list li + li { margin-top: 4px; }
+    #amy-homepage .favorite-list li::marker { color: var(--quiet); }
+    #amy-homepage .favorite-list a { color: var(--ink); }
+    #amy-homepage .favorite-list a:hover { color: var(--accent); }
+    #amy-homepage .article-list { border-top: 1px solid var(--line); padding-top: 20px; }
+    #amy-homepage .article-heading { margin: 0; font: inherit; }
+    #amy-homepage .article-title { font-size: 17px; line-height: 1.4; font-weight: 600; text-decoration-thickness: 1px; }
+    #amy-homepage .article-meta { font-size: 13px; color: var(--quiet); margin: 8px 0 5px; }
+    #amy-homepage .article-desc { color: var(--body); font-size: 15px; margin: 7px 0 0; }
+    #amy-homepage .writing-panel { min-height: 325px; }
+    @media (max-width: 560px) {
+      #amy-homepage .site-header { padding: 24px 20px 0; }
+      #amy-homepage .site-name { font-size: 37px; margin-bottom: 10px; }
+      #amy-homepage .site-nav { gap: 22px; }
+      #amy-homepage .nav-item { min-height: 44px; }
+      #amy-homepage .site-main { padding: 25px 21px 32px; }
+      #amy-homepage .intro { grid-template-columns: 1fr; gap: 13px; align-items: start; margin-bottom: 34px; }
+      #amy-homepage .profile { width: 110px; justify-self: center; }
+      #amy-homepage .bio p { font-size: 16px; line-height: 1.6; }
+      #amy-homepage .intro .socials { font-size: 12px; margin-top: 9px; gap: 12px; }
+      #amy-homepage h2 { font-size: 24px; margin-bottom: 21px; }
+      #amy-homepage .event { padding-left: 21px; padding-bottom: 24px; }
+      #amy-homepage .event-row.with-photo { grid-template-columns: minmax(0,1fr); gap: 8px; }
+      #amy-homepage .event-photo { width: min(100%, 150px); margin-top: 1px; }
+      #amy-homepage .event-title { font-size: 17px; }
+      #amy-homepage .favorite-section { grid-template-columns: 88px minmax(0,1fr); gap: 14px; align-items: start; padding: 18px 0; }
+      #amy-homepage .favorite-art { margin-top: 3px; }
+      #amy-homepage h3.subhead { font-size: 20px; }
+    }
+    @media (max-width: 365px) {
+      #amy-homepage .intro { grid-template-columns: 1fr; }
+      #amy-homepage .profile { width: 100px; }
+      #amy-homepage .site-main { padding-inline: 18px; }
+      #amy-homepage .site-nav { gap: 17px; }
+    }
+    /* Replace a photo placeholder with an image using this class. */
+    #amy-homepage .site-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid #bcc9b8;
+    }
+    #amy-homepage .profile .site-photo { aspect-ratio: 1; border-radius: 50%; }
+    #amy-homepage .event-photo .site-photo { aspect-ratio: 1; }
+    #amy-homepage .event-photo.cmu-frame { overflow: hidden; border-radius: 3px; border: 1px solid #bcc9b8; }
+    #amy-homepage .event-photo .cmu-photo { object-position: 50% 65%; transform: scale(1.14); border: 0; border-radius: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      #amy-homepage * { transition: none !important; }
+    }
+  </style>
 </head>
+<body id="amy-homepage">
+  <header class="site-header">
+    <h1 class="site-name">Amy Li</h1>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-item" href="#home" data-page-link="home" aria-current="page">Home</a>
+      <a class="nav-item" href="#favorites" data-page-link="favorites">Favorites</a>
+      <a class="nav-item" href="#writing" data-page-link="writing">Writing</a>
+    </nav>
+  </header>
+  <main class="site-main">
+    <section class="home-panel" id="home" data-page="home">
+      <section class="intro" aria-label="Introduction" tabindex="-1" data-route-focus>
+        <figure class="profile">
+          <img class="site-photo" src="assets/profile.jpg" alt="Amy Li" width="512" height="512" decoding="async">
+        </figure>
+        <div class="bio">
+          <p>Hi! I’m Amy, a software engineer based in San Francisco, CA and originally from Seattle, WA. I’m currently building AI infrastructure and evals at Glean. Ultimately, my goal is to create technology that meaningfully improves people’s lives and positively benefits society.</p>
+          <p>Outside of work, you can find me running or biking on a trail, exploring parks and cafes, or reading a book.</p>
+          <div class="socials">
+            <a class="social-icon" data-analytics-event="click-linkedin" data-analytics-title="LinkedIn profile" href="https://www.linkedin.com/in/amy-li-6a1233123/" target="_blank" rel="noopener noreferrer" aria-label="Amy Li on LinkedIn"><span class="linkedin-mark" aria-hidden="true">in</span></a>
+            <!-- Add your Instagram profile: <a href="https://www.instagram.com/YOUR_USERNAME/" target="_blank" rel="noopener noreferrer">Instagram</a> -->
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="amy-past-present">
+        <h2 id="amy-past-present">Experiences</h2>
+        <ol class="timeline">
+          <li class="event current">
+            <div class="event-row with-photo">
+              <div>
+                <p class="event-date">Aug 2024 – Present</p>
+                <h3 class="event-title">Glean</h3>
+                <p class="event-role">Senior Software Engineer</p>
+                <p class="event-desc">Joined as an early member of the Platforms Infrastructure team and later became a founding member of AI Infra. Designed and built distributed cloud and AI infrastructure, including model serving, ML workload orchestration, resource management, and agentic monitoring platforms. Currently building evaluation and observability systems to measure the quality and value of Glean's enterprise AI products.</p>
+              </div>
+              <figure class="event-photo">
+                <img class="site-photo" src="assets/glean.jpg" alt="Friends in matching shirts in front of the Glean sign" width="512" height="512" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </li>
+          <li class="event">
+            <div class="event-row with-photo">
+              <div>
+                <p class="event-date">Jul 2022 – Jul 2024</p>
+                <h3 class="event-title">Nuro</h3>
+                <p class="event-role">Software Engineer</p>
+                <p class="event-desc">Built scalable and efficient infrastructure for processing, storing, and accessing petabytes of ML training data. Collaborated closely with operations specialists and ML researchers to develop new data annotation workflows, driving simulation applications, and research tooling.</p>
+              </div>
+              <figure class="event-photo">
+                <img class="site-photo" src="assets/nuro.jpg" alt="Two friends in front of a Nuro backdrop" width="512" height="512" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </li>
+          <li class="event">
+            <div class="event-row with-photo">
+              <div>
+                <p class="event-date">Aug 2018 – May 2022</p>
+                <h3 class="event-title">Carnegie Mellon University</h3>
+                <p class="event-role">B.S. in Computer Science, Minor in Neural Computation<br>University Honors</p>
+                <p class="event-desc">TA for 15-281 Artificial Intelligence. Conducted research in NLP for low-resource languages and the design of intelligent tutoring systems. Co-led the undergraduate mentoring program for Women@SCS and SCS4ALL, performed in the All-University Orchestra, and rowed on Tartan Crew.</p>
+              </div>
+              <figure class="event-photo cmu-frame">
+                <img class="site-photo cmu-photo" src="assets/cmu.jpg" alt="Three friends walking together in graduation gowns" width="576" height="768" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </li>
+          <li class="event">
+            <div class="event-row">
+              <div>
+                <p class="event-date">May 2021 – Aug 2021</p>
+                <h3 class="event-title">Robinhood</h3>
+                <p class="event-role">Software Engineer Intern</p>
+                <p class="event-desc">Built API integrations, data pipelines, and dashboards to inform marketing optimization decisions on the Growth team.</p>
+              </div>
+            </div>
+          </li>
+          <li class="event">
+            <div class="event-row">
+              <div>
+                <p class="event-date">Jan 2021 – Mar 2021</p>
+                <h3 class="event-title">Facebook</h3>
+                <p class="event-role">Software Engineer Intern</p>
+                <p class="event-desc">During my junior year of college, I took a semester off from (virtual) school to intern. I built ML models and feature pipelines on the Privacy Coverage team to match privacy-sensitive code changes with required text documents, improving recommendation accuracy from around 80 to 90%.</p>
+              </div>
+            </div>
+          </li>
+          <li class="event">
+            <div class="event-row">
+              <div>
+                <p class="event-date">May 2020 – Aug 2020</p>
+                <h3 class="event-title">Microsoft</h3>
+                <p class="event-role">Software Engineer Intern</p>
+                <p class="event-desc">Built an automated deployment pipeline gated by system health checks for Cortana Runtime services, serving 200K+ daily active users worldwide.</p>
+              </div>
+            </div>
+          </li>
+          <li class="event">
+            <div class="event-row">
+              <div>
+                <p class="event-date">May 2019 – Aug 2019</p>
+                <h3 class="event-title">Microsoft</h3>
+                <p class="event-role">Explore Intern (Software Engineering &amp; Program Management)</p>
+                <p class="event-desc">Designed and implemented a new email reading-pane feature for Outlook Web App with two other interns.</p>
+              </div>
+            </div>
+          </li>
+          <li class="event">
+            <div class="event-row">
+              <div>
+                <p class="event-date">Jun 2018 – Jul 2018</p>
+                <h3 class="event-title">National Youth Science Camp</h3>
+                <p class="event-role">Washington State Delegate</p>
+                <p class="event-desc">Spent 3½ weeks in the woods of West Virginia with no cell service and almost no internet connection, surrounded by 106 fellow delegates from around the world, learning about real-world applications of STEM research and the importance of ethical leadership in these fields. This experience helped shape my interest in developing new technology thoughtfully, sustainably, and for the benefit of everyone.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </section>
+    <section id="favorites" data-page="favorites">
+      <h2 tabindex="-1" data-route-focus>Favorites</h2>
+      <!-- A few selections from the original site as a starting point; refresh these lists, links and artwork as desired. -->
+      <section class="favorite-section">
+        <img class="favorite-art" src="assets/book.png" alt="" width="454" height="313" loading="lazy">
+        <div>
+          <h3 class="subhead">Books</h3>
+          <ul class="favorite-list">
+            <li><a href="https://www.goodreads.com/book/show/25899336-when-breath-becomes-air" target="_blank" rel="noopener noreferrer">When Breath Becomes Air</a> by Paul Kalanithi</li>
+            <li><a href="https://www.goodreads.com/book/show/53934234-stories-of-your-life-and-others" target="_blank" rel="noopener noreferrer">Stories of Your Life and Others</a> by Ted Chiang</li>
+            <li><a href="https://www.goodreads.com/book/show/59350163.Tomorrow_and_Tomorrow_and_Tomorrow" target="_blank" rel="noopener noreferrer">Tomorrow, and Tomorrow, and Tomorrow</a> by Gabrielle Zevin</li>
+            <li><a href="https://www.goodreads.com/book/show/34051011-pachinko" target="_blank" rel="noopener noreferrer">Pachinko</a> by Min Jin Lee</li>
+            <li><a href="https://www.goodreads.com/book/show/35133922-educated" target="_blank" rel="noopener noreferrer">Educated</a> by Tara Westover</li>
+          </ul>
+        </div>
+      </section>
+      <section class="favorite-section">
+        <img class="favorite-art" src="assets/movie.png" alt="" width="454" height="313" loading="lazy">
+        <div>
+          <h3 class="subhead">Movies &amp; TV Shows</h3>
+          <ul class="favorite-list">
+            <li><a href="https://www.imdb.com/title/tt4955642/" target="_blank" rel="noopener noreferrer">The Good Place</a></li>
+            <li><a href="https://www.imdb.com/title/tt26471411/" target="_blank" rel="noopener noreferrer">When Life Gives You Tangerines</a></li>
+            <li><a href="https://www.imdb.com/title/tt6751668/" target="_blank" rel="noopener noreferrer">Parasite</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="favorite-section">
+        <img class="favorite-art" src="assets/baking.png" alt="" width="454" height="313" loading="lazy">
+        <div>
+          <h3 class="subhead">Things to Bake</h3>
+          <ul class="favorite-list">
+            <li><a href="https://cooking.nytimes.com/recipes/1017141-lemon-bars-with-olive-oil-and-sea-salt" target="_blank" rel="noopener noreferrer">Lemon squares</a></li>
+            <li><a href="https://cooking.nytimes.com/recipes/1024416-brownies" target="_blank" rel="noopener noreferrer">Brownies</a></li>
+            <li><a href="https://sallysbakingaddiction.com/blueberry-swirl-cheesecake/" target="_blank" rel="noopener noreferrer">Cheesecake</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="favorite-section">
+        <img class="favorite-art" src="assets/songs.png" alt="" width="454" height="313" loading="lazy">
+        <div>
+          <h3 class="subhead">Songs</h3>
+          <ul class="favorite-list">
+            <li><a href="https://open.spotify.com/search/Take%20Me%20Home%20Country%20Roads%20John%20Denver" target="_blank" rel="noopener noreferrer">Take Me Home, Country Roads</a> — John Denver</li>
+            <li><a href="https://open.spotify.com/search/Here%20Comes%20the%20Sun%20The%20Beatles" target="_blank" rel="noopener noreferrer">Here Comes the Sun</a> — The Beatles</li>
+            <li><a href="https://open.spotify.com/search/Rather%20Be%20Clean%20Bandit%20Jess%20Glynne" target="_blank" rel="noopener noreferrer">Rather Be</a> — Clean Bandit ft. Jess Glynne</li>
+          </ul>
+        </div>
+      </section>
+      <section class="favorite-section">
+        <img class="favorite-art" src="assets/cycling.webp" alt="" width="454" height="303" loading="lazy">
+        <div>
+          <h3 class="subhead">Cycling Routes</h3>
+          <ul class="favorite-list">
+            <li><a href="https://ridewithgps.com/routes/42458227" target="_blank" rel="noopener noreferrer">Stinson Beach</a></li>
+            <li><a href="https://ridewithgps.com/routes/4194121" target="_blank" rel="noopener noreferrer">Hawk Hill</a> (a classic)</li>
+            <li><a href="https://ridewithgps.com/routes/26765928" target="_blank" rel="noopener noreferrer">Alpine Dam</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="favorite-section">
+        <img class="favorite-art" src="assets/hiking.webp" alt="" width="454" height="303" loading="lazy">
+        <div>
+          <h3 class="subhead">Hiking Trails</h3>
+          <ul class="favorite-list">
+            <li><a href="https://www.alltrails.com/trail/hawaii/oahu/koko-head-crater-trail" target="_blank" rel="noopener noreferrer">Koko Head Crater</a> (Honolulu, HI)</li>
+            <li><a href="https://www.alltrails.com/trail/us/washington/bridal-veil-falls-and-lake-serene" target="_blank" rel="noopener noreferrer">Lake Serene</a> (Gold Bar, WA)</li>
+          </ul>
+        </div>
+      </section>
+    </section>
+    <section class="writing-panel" id="writing" data-page="writing">
+      <h2 tabindex="-1" data-route-focus>Writing</h2>
+      <div class="article-list">
+        <h3 class="article-heading"><a class="article-title" data-analytics-event="click-health-agents-article" data-analytics-title="Health Agents article" href="https://www.glean.com/blog/health-agents-2026" target="_blank" rel="noopener noreferrer">Health Agents: Designing a multi-agent platform for proactive health monitoring ↗</a></h3>
+        <p class="article-meta">Glean engineering blog · May 19, 2026</p>
+        <p class="article-desc">I started building Health Agents in late 2025 to help engineering and customer-facing teams stay on top of customer escalations as Glean's customer base grew. Over the next several months, as more teams incorporated it into their daily workflows, I expanded it from a collection of specialized agents into an integrated platform for proactive infra monitoring. I wrote this post to share how we used Glean's agent capabilities to address an internal pain point and what we learned along the way.</p>
+      </div>
+    </section>
+    <footer class="site-footer"><span>© Amy Li</span><span>San Francisco, CA</span></footer>
+  </main>
+  <script>
+    // Use URL hashes so each page can be bookmarked, while keeping all content
+    // in this single HTML file. Without JavaScript, the navigation still jumps
+    // to the corresponding sections in the same document.
+    (() => {
+      const links = Array.from(document.querySelectorAll('[data-page-link]'));
+      const pages = Array.from(document.querySelectorAll('[data-page]'));
+      const pageNames = new Set(pages.map(page => page.dataset.page));
 
-<body>
-	<div id = "opening">
-		<h1>Amy Li</h1>
-	</div>
-	<div id="nav">
-	  <a class="active" href="index.html">Home</a>
-	  <a href="portfolio.html">Portfolio</a>
-	  <a href="resume.html">Resume</a>
-	  <a href="favorites.html">Favorites</a>
-	</div>
+      // GoatCounter: only load analytics on the production site, never localhost,
+      // branch previews, file URLs or embedded previews.
+      const track = (() => {
+        if (window.location.protocol !== 'https:' ||
+            window.location.hostname !== 'amy1351.github.io' ||
+            !['/', '/index.html'].includes(window.location.pathname) ||
+            window.self !== window.top) return () => {};
 
-	<div id = "intro">
-		<br>
-			<img align = "left" id="profile" src = "assets/profile.png" />
-				<p id = "introduction" style = "margin-top: 10px;">Hello! I'm a rising senior at Carnegie Mellon University studying Computer Science with a minor in Neural Computation.
-				On campus, I co-lead the undergraduate mentoring program for Women@SCS and SCS4ALL, and was previously a teaching assistant for 15-281 Artificial Intelligence: Representation and Problem-Solving.
-				In my free time I enjoy rowing on my school's club team, playing violin, spending time with friends, reading, hiking, and baking.
-				<br>
-				<br>
-				Some fun facts about me:
-				<br>&bull; I once played in a concert with Macklemore and Ryan Lewis.
-				<br>&bull; I have climbed the Via Ferrata in the mountains of West Virginia.
-				<br>&bull; In 2018, I helped put together a solar energy system to power a computer lab.
-				</p>
-				<br>
-			<a id= "linkedin" target = "_blank" href = "https://www.linkedin.com/in/amy-li-6a1233123"><i class="fa fa-linkedin-square" style="font-size:36px"></i></a>
-			<a id = "email" href = "mailto:amyli1351@gmail.com"><i class="fa fa-envelope-square"style="font-size:36px"></i></a>
-			<a id = "github" target = "_blank" href = "https://github.com/amy1351"><i class="fa fa-github-square" style="font-size:36px"></i></a>
-	</div>
+        const pending = [];
+        let ready = false;
+        let failed = false;
+        window.goatcounter = { no_onload: true, no_events: true };
 
-	<div id = "endeavors">
-		<p>Past (and current) endeavors: </p>
-	</div>
+        function send(event) {
+          // Analytics must never interfere with browsing the site.
+          try {
+            if (typeof window.goatcounter?.count === 'function') {
+              window.goatcounter.count(event);
+            }
+          } catch (error) {
+            console.debug('Analytics unavailable', error);
+          }
+        }
 
-	<div id = "summer21">
-		<img align = "left" id = "microsoft_intern" src = "assets/robinhood.png">
-		<!-- Image source (Creative Commons license): https://commons.wikimedia.org/wiki/File:Robinhood_Logotype_green.png -->
-		<p>Robinhood Software Engineer Intern
-		<br>
-		Summer 2021</p>
-		<p id = "blurb">
-		This summer, I am super excited to intern at Robinhood on the Data Growth team!
-		</p>
-	</div>
+        const script = document.createElement('script');
+        script.src = 'https://gc.zgo.at/count.js';
+        script.async = true;
+        script.dataset.goatcounter = 'https://amy1351.goatcounter.com/count';
+        script.onload = () => {
+          ready = true;
+          for (const event of pending.splice(0)) send(event);
+        };
+        script.onerror = () => {
+          failed = true;
+          pending.length = 0;
+        };
+        document.head.appendChild(script);
 
-	<div id = "winter21">
-		<img align = "right" id = "ghc" src = "assets/facebook.png">
-		<!-- Image source (Pixabay license): https://pixabay.com/vectors/facebook-logo-socialmedia-logo-5424833/ -->
-		<p>Facebook Software Engineer Intern
-		<br>
-		Winter 2021</p>
-		<p id = "blurb">
-		During my junior year, I took a semester off from (virtual) school and interned at Facebook. I worked on the Privacy 
-		Coverage team to improve an internal Recommendation Engine service that is used by all engineers across the company 
-		to ensure that privacy-sensitive code changes are matched with the correct privacy documents. I built data pipelines 
-		and implemented 3 end-to-end machine learning models which improved the accuracy of correct recommendations from around 
-		80 to 90%. 
-		</br>
-		</br>
-		</br>
-		</br>
-		</p>
-	</div>
+        return event => {
+          if (failed) return;
+          if (ready) send(event);
+          else if (pending.length < 50) pending.push(event);
+        };
+      })();
 
-	<div id = "summer20">
-		<img align = "left" id = "microsoft_intern" src = "assets/microsoft_gray.png">
-		<!-- Image source (Pixabay license): https://pixabay.com/vectors/microsoft-ms-logo-business-windows-80658/ -->
-		<p>Microsoft Software Engineer Intern
-		<br>
-		Summer 2020</p>
-		<p id = "blurb">
-		Last summer, I returned to Microsoft as an intern on the Cortana team. I designed and built systems 
-		to analyze performance metrics and automate deployments serving 200K+ daily active users worldwide, and 
-		learned lots about back-end microservices and DevOps practices along the way.
-		</p>
-	</div>
+      // Stable names rather than arbitrary link contents or visitor information.
+      for (const link of document.querySelectorAll('[data-analytics-event]')) {
+        const trackClick = () => track({
+          path: link.dataset.analyticsEvent,
+          title: link.dataset.analyticsTitle,
+          event: true,
+          no_session: true
+        });
+        link.addEventListener('click', trackClick);
+        link.addEventListener('auxclick', event => {
+          if (event.button === 1) trackClick();
+        });
+      }
 
-	<div id = "ghc19">
-		<img align = "right" id = "ghc" src = "assets/ghc.jpg">
-		<p>Grace Hopper Celebration of Women in Computing
-		<br>
-		Fall 2019</p>
-		<p id = "blurb">
-		During fall of 2019, I received a scholarship to attend the Grace Hopper Conference in Orlando, Florida. 
-		I got the opportunity to attend tech talks, participate in mentoring circles, and meet other women in the tech industry from all over the world. 
-		It was one of the most incredible and empowering experiences I've ever had. 
-		</br>
-		</br>
-		</br>
-		</br>
-		</p>
-	</div>
+      let lastTrackedPage;
+      let displayedPage;
 
-	<div id = "summer19">
-		<img align = "left" id = "microsoft" src = "assets/microsoft_explore.jpg">
-		<p>Microsoft Explore Intern
-		<br>
-		Summer 2019</p>
-		<p id = "blurb">
-		In summer 2019, I joined Microsoft as an Explore Intern.
-		As part of the Outlook Web App team, I worked closely with user researchers, designers, and other engineering interns to build a new feature for Outlook's email reading pane. 
-		I learned full-stack web development skills by creating the back-end server changes and tooltip UI for our feature.
-		</p>
-	</div>
+      function showPage(name, scrollToTop = false) {
+        const current = pageNames.has(name) ? name : 'home';
+        const changed = displayedPage !== current;
+        displayedPage = current;
+        for (const page of pages) page.hidden = page.dataset.page !== current;
+        for (const link of links) {
+          if (link.dataset.pageLink === current) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        }
+        document.title = current === 'home'
+          ? 'Amy Li'
+          : current[0].toUpperCase() + current.slice(1) + ' | Amy Li';
+        if (scrollToTop) {
+          window.scrollTo(0, 0);
+          if (changed) {
+            // Announce client-side navigation and allow keyboard users to
+            // continue directly into the newly visible page. Do not steal focus
+            // on initial load or duplicate popstate/hashchange events.
+            const activePage = pages.find(page => page.dataset.page === current);
+            activePage?.querySelector('[data-route-focus]')?.focus({ preventScroll: true });
+          }
+        }
 
-	<div id = "summer18">
-		<img align = "right" id = "nysc" src = "assets/west_virginia.jpg">
-		<p>National Youth Science Camp Delegate
-		<br>
-		Summer 2018</p>
-		<p id = "blurb">
-		The summer after high school, I spent 3 1/2 weeks in the woods of West Virginia with no cell phone service and almost no internet connection.
-		Surrounded by 106 fellow delegates from all 50 states and a few other countries, I learned about applications of STEM research in the real world and why it is important to have ethical leadership in these fields.
-		I also gained a newfound appreciation for being in the great outdoors by going on three overnight backpacking trips and going rock climbing, caving, and mountain biking.
-		</p>
-	</div>
+        // Manual pageviews for this hash-routed site. Deduplicate the same tab
+        // and popstate/hashchange pairs, but count genuine tab transitions.
+        if (lastTrackedPage !== current) {
+          lastTrackedPage = current;
+          track({
+            path: current === 'home' ? '/' : '/#' + current,
+            title: document.title
+          });
+        }
+      }
 
-	<div id = "summer17">
-		<img align = "left" id = "expedia" src = "assets/expedia.png">
-		<p>Software Developer Apprentice at Expedia
-			<br>
-			Summer 2017</p>
-		<p id = "blurb">
-		During the summer of 2017, I interned at Expedia on the Packages Orchestration Team.
-		I was responsible for developing A/B tests in the flight selection and checkout pages to improve site usability and increase customer conversion for the Bundle Deals shopping path. At the end of the summer, some of the features I created were tested and shipped to production on Expedia's international sites.
-		</p>
-	</div>
+      function route() {
+        showPage(window.location.hash.slice(1), true);
+      }
 
-	<div id = "summer16">
-		<img align = "right" id = "gwc1" src = "assets/gwc.png">
-		<p>
-			<strong>Girls Who Code Summer Immersion Program @ Microsoft
-			<br>
-			Summer 2016</strong>
-		</p>
-		<p id = "blurb">
-		Over the course of 7 weeks, I was exposed to many different areas of computer science, from computer graphics to robotics to web development. The countless ways these tools could be used to improve people's lives inspired me to pursue a career in technology.
-		The summer culminated in a 2-week long <a target = "blank" href = "https://hq.girlswhocode.com/project-gallery/275">final project</a>.
-		</p>
-	</div>
+      for (const link of links) {
+        link.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const page = link.dataset.pageLink;
+          if (window.location.hash !== '#' + page) {
+            window.history.pushState(null, '', '#' + page);
+          }
+          showPage(page, true);
+        });
+      }
 
-	<div id = "gwc">
-  		<img align = "left" id = "gwcclub" src = "assets/gwcclub.png">
-		<p>Girls Who Code Club Co-founder and President
-			<br>
-			2015-2018</p>
-		<p id = "blurb">
-		In response to the gender imbalance in CS-related classes and clubs at my high school, I helped found the <a target = "blank" href = "https://garfieldgwc.glitch.me/">Garfield Girls Who Code Club</a> in order to encourage more girls from my school and the local community to learn computer science.
-		I taught weekly lessons on Python and Web Development.
-		</p>
-	</div>
-
-	<div id = "hit_counter" style = "padding-bottom: 10px;">
-		<!-- Note to anyone copying the HTML for the following counter: See
-		http://stuff.mit.edu/doc/counter-howto.html. -->
-
-		Fun fact: This page has been accessed at least 
-		<img src="http://stuff.mit.edu/cgi/counter/amyli1351" alt="several">
-		times since June 14th, 2020! 
-	</div>
-
-	<div id="footer">
-		<p>&copy 2021 Amy Li</p>
-	</div>
-
+      window.addEventListener('popstate', route);
+      window.addEventListener('hashchange', route);
+      showPage(window.location.hash.slice(1));
+    })();
+  </script>
 </body>
 </html>
