@@ -66,6 +66,13 @@
     }
     #amy-homepage .nav-item:hover { color: var(--ink); }
     #amy-homepage a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    /* Route destinations are not interactive controls. Show a focus indicator
+       when navigating by keyboard, not after a touch or mouse activation. */
+    #amy-homepage [data-route-focus]:focus { outline: none; }
+    #amy-homepage [data-route-focus][data-keyboard-route-focus]:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
     #amy-homepage .nav-item[aria-current="page"] {
       color: var(--ink);
       border-bottom-color: var(--accent);
@@ -561,7 +568,7 @@
       let lastTrackedPage;
       let displayedPage;
 
-      function showPage(name, scrollToTop = false) {
+      function showPage(name, scrollToTop = false, keyboardActivation = false) {
         const current = pageNames.has(name) ? name : 'home';
         const changed = displayedPage !== current;
         displayedPage = current;
@@ -583,7 +590,11 @@
             // continue directly into the newly visible page. Do not steal focus
             // on initial load or duplicate popstate/hashchange events.
             const activePage = pages.find(page => page.dataset.page === current);
-            activePage?.querySelector('[data-route-focus]')?.focus({ preventScroll: true });
+            const focusTarget = activePage?.querySelector('[data-route-focus]');
+            if (focusTarget) {
+              focusTarget.toggleAttribute('data-keyboard-route-focus', keyboardActivation);
+              focusTarget.focus({ preventScroll: true });
+            }
           }
         }
 
@@ -610,7 +621,8 @@
           if (window.location.hash !== '#' + page) {
             window.history.pushState(null, '', '#' + page);
           }
-          showPage(page, true);
+          const keyboardActivation = event.detail === 0 && !event.pointerType;
+          showPage(page, true, keyboardActivation);
         });
       }
 
